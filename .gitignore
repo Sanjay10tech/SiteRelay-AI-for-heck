@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+*.log
+*.db
+*.db-*
+*.sqlite*
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.DS_Store
+playwright-report/
+test-results/
+
+# Generated demo release
+/SiteRelay-Pro-Demo.html
+/SiteRelay-Field-Demo.html
+/SiteRelay-Login-Demo.html

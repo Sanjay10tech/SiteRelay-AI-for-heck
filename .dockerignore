@@ -1,0 +1,17 @@
+**
+!backend/
+!backend/*.py
+!web/
+!web/src/
+!web/src/**
+!web/public/
+!web/public/**
+!web/package*.json
+!web/index.html
+!web/vite.config.js
+!requirements.txt
+!Dockerfile
+**/node_modules
+**/.env*
+**/__pycache__
+**/dist

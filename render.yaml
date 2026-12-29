@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: siterelay-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOW_DEMO_CLOUD
+        value: "false"
+      - key: OCR_LANG
+        value: eng
+      - key: DEMO_DB
+        value: /tmp/siterelay.db
