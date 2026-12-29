@@ -1,0 +1,216 @@
+/* Keep buttons and route hit areas still while visual details move. */
+.header-tools .account-link {
+  display: inline-flex;
+  color: #27292b;
+  font-size: 12px;
+  font-weight: 635;
+  background: #fff3c4;
+  border: 1px solid #f0d77c;
+  border-radius: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+}
+.presenting .header-tools .account-link {
+  display: none;
+}
+.header-tools .account-link:hover {
+  background: #ffda5e;
+}
+@media (max-width: 480px) {
+  .header-tools .account-link {
+    padding: 0 7px;
+    font-size: 11px;
+    min-height: 29px;
+  }
+  .crumb .mobile-brand {
+    font-size: 16px;
+  }
+}
+@keyframes scene-fade {
+  0% {
+    opacity: 0.2;
+    translate: 0 9px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes show-spark {
+  0% {
+    scale: 1 0.08;
+  }
+  100% {
+    scale: 1 1;
+  }
+}
+@keyframes signal-wave {
+  0%,
+  100% {
+    scale: 1 0.67;
+  }
+  42% {
+    scale: 1 1.04;
+  }
+  72% {
+    scale: 1 0.47;
+  }
+}
+@keyframes site-in {
+  0% {
+    opacity: 0;
+    scale: 0.8;
+    translate: 0 -7px;
+  }
+  75% {
+    opacity: 1;
+    scale: 1.035;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+    translate: 0 0;
+  }
+}
+@keyframes marker-in {
+  0% {
+    scale: 0;
+  }
+  75% {
+    scale: 1.13;
+  }
+  100% {
+    scale: 1;
+  }
+}
+@keyframes glow {
+  from {
+    opacity: 0;
+  }
+  16%,
+  86% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes ring {
+  from {
+    box-shadow: 0 0 0 0 #dfa91c88;
+  }
+  to {
+    box-shadow: 0 0 0 12px #dfa91c00;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-transition,
+  .desk-answer,
+  .shipment,
+  .scenario,
+  .toast {
+    animation: scene-fade 0.3s cubic-bezier(0.16, 0.8, 0.34, 1) both;
+  }
+  .desk-shortcuts button,
+  .desk-row,
+  .usage-row,
+  .vendor,
+  .trip-leg,
+  .recommendations tbody tr,
+  .purchase,
+  .stock-summary button {
+    animation: scene-fade 0.34s cubic-bezier(0.16, 0.8, 0.34, 1) backwards;
+    animation-delay: var(--lag, 0s);
+  }
+  :is(.desk-shortcuts, .desk-list, tbody, .stock-summary, .table-card) > :nth-child(2) {
+    --lag: 0.045s;
+  }
+  :is(.desk-shortcuts, .desk-list, tbody, .stock-summary, .table-card) > :nth-child(3) {
+    --lag: 0.09s;
+  }
+  :is(.desk-shortcuts, .desk-list, tbody, .stock-summary, .table-card) > :nth-child(4) {
+    --lag: 0.13s;
+  }
+  :is(.desk-shortcuts, .desk-list, tbody, .stock-summary, .table-card) > :nth-child(5) {
+    --lag: 0.17s;
+  }
+  .node .landmark {
+    animation: site-in 0.48s cubic-bezier(0.16, 0.8, 0.34, 1) backwards;
+    animation-delay: calc(0.09s + var(--node-index, 0) * 0.075s);
+    transform-origin: 50% 78%;
+  }
+  .node-title,
+  .road-vehicle svg {
+    animation: marker-in 0.33s 0.25s ease-out backwards;
+  }
+  .node.picked .node-title i,
+  .speech .listening {
+    animation: ring 1.6s ease-out infinite;
+  }
+  .count-image button {
+    animation: glow 0.21s ease-out reverse;
+  }
+  .spark i,
+  .soundwave path {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+  }
+  .spark i {
+    transform-origin: bottom;
+    animation: show-spark 0.55s ease-out backwards;
+  }
+  .soundwave path {
+    animation: signal-wave 3.4s ease-in-out infinite alternate;
+    animation-delay: var(--beat, 0s);
+  }
+  .manager-box:has(.listening) .soundwave path {
+    animation-duration: 0.55s;
+  }
+  .share-bar i {
+    display: block;
+    transform-origin: left;
+    animation: share 0.65s 0.18s ease-out backwards;
+  }
+  .quick-icon,
+  .navlink svg,
+  .timeline i,
+  .gate-brand img {
+    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.38, 1);
+  }
+  .desk-shortcuts button:hover .quick-icon,
+  .gate-brand:hover img {
+    transform: rotate(-7deg) scale(1.08);
+  }
+  .navlink:hover svg {
+    transform: scale(1.08);
+  }
+  .timeline .done i {
+    animation: marker-in 0.39s 0.15s ease-out backwards;
+  }
+  .road-bead {
+    animation: glow 4s infinite ease-in-out;
+  }
+}
+@keyframes share {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .yard-truck {
+    transform: translateX(288px);
+  }
+  .road-bead {
+    display: none;
+  }
+}
